@@ -9,8 +9,8 @@
 
 export const COMPANY = {
   name: "ZIPPY Cash",
-  phone: "(747) 202-9713",
-  phoneHref: "tel:+‪17472029713",
+  phone: "‪(747) 217-2850",
+  phoneHref: "tel:+‪1‪7472172850",
   email: " info@zippycash.online",
   address: {
     street: "3101 Ocean Park Blvd #140",

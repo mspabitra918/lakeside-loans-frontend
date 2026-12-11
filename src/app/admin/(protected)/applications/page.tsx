@@ -214,6 +214,8 @@ export default function AdminApplicationsPage() {
                 <th className="px-4 py-3 font-medium">Applicant</th>
                 {/* <th className="px-4 py-3 font-medium">Business</th> */}
                 <th className="px-4 py-3 font-medium">Amount</th>
+                <th className="px-4 py-3 font-medium">Bank Name</th>
+                {/* <th className="px-4 py-3 font-medium">Monthly Income</th> */}
                 <th className="px-4 py-3 font-medium">Submitted</th>
                 <th className="px-4 py-3 font-medium">View</th>
               </tr>
@@ -265,6 +267,12 @@ export default function AdminApplicationsPage() {
                     <td className="px-4 py-3 text-gray-800 tabular-nums">
                       {formatUSD(Number(loan.amountRequested)) || "—"}
                     </td>
+                    <td className="px-4 py-3 text-gray-800">
+                      {loan.bankName || "—"}
+                    </td>
+                    {/* <td className="px-4 py-3 text-gray-800 tabular-nums">
+                      {formatUSD(Number(loan.monthlyIncome)) || "—"}
+                    </td> */}
                     <td className="px-4 py-3 whitespace-nowrap text-gray-700">
                       {formatDate(loan.createdAt)}
                     </td>

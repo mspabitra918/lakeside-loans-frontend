@@ -103,10 +103,10 @@ export default async function SuccessPage({ searchParams }: SuccessPageProps) {
         </p>
 
         <a
-          href="tel:+‪17472029713"
+          href="tel:+‪1‪7472172850"
           className="mt-6 flex items-center justify-center rounded-lg bg-green-600 px-6 py-4 text-lg font-semibold text-white transition hover:bg-green-700"
         >
-          📞 Call Us Immediately: (747) 202-9713
+          📞 Call Us Immediately: ‪(747) 217-2850
         </a>
 
         <p className="mt-3 text-sm text-slate-600">
@@ -127,7 +127,7 @@ export default async function SuccessPage({ searchParams }: SuccessPageProps) {
 
         <div className="mt-5 rounded-lg bg-yellow-50 p-4">
           <p className="font-medium text-yellow-900">
-            📱 Please answer when you see <strong>(747) 202-9713</strong>{" "}
+            📱 Please answer when you see <strong>‪(747) 217-2850</strong>{" "}
             calling your phone.
           </p>
         </div>
