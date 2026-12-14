@@ -4,6 +4,7 @@ export const initialValues: ApplyFormValues = {
   amountRequested: 0,
   purpose: "",
   termMonths: 0,
+  monthlyIncome: "",
 
   firstName: "",
   lastName: "",

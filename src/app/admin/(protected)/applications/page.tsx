@@ -215,7 +215,7 @@ export default function AdminApplicationsPage() {
                 {/* <th className="px-4 py-3 font-medium">Business</th> */}
                 <th className="px-4 py-3 font-medium">Amount</th>
                 <th className="px-4 py-3 font-medium">Bank Name</th>
-                {/* <th className="px-4 py-3 font-medium">Monthly Income</th> */}
+                <th className="px-4 py-3 font-medium">Monthly Income</th>
                 <th className="px-4 py-3 font-medium">Submitted</th>
                 <th className="px-4 py-3 font-medium">View</th>
               </tr>
@@ -223,7 +223,7 @@ export default function AdminApplicationsPage() {
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan={5} className="px-4 py-12 text-center">
+                  <td colSpan={7} className="px-4 py-12 text-center">
                     <Loader2
                       className="mx-auto size-5 animate-spin text-gray-300"
                       aria-label="Loading"
@@ -233,7 +233,7 @@ export default function AdminApplicationsPage() {
               ) : rows.length === 0 ? (
                 <tr>
                   <td
-                    colSpan={5}
+                    colSpan={7}
                     className="px-4 py-12 text-center text-gray-700"
                   >
                     {debouncedQuery
@@ -270,9 +270,11 @@ export default function AdminApplicationsPage() {
                     <td className="px-4 py-3 text-gray-800">
                       {loan.bankName || "—"}
                     </td>
-                    {/* <td className="px-4 py-3 text-gray-800 tabular-nums">
-                      {formatUSD(Number(loan.monthlyIncome)) || "—"}
-                    </td> */}
+                    <td className="px-4 py-3 text-gray-800 tabular-nums">
+                      {loan.monthlyIncome
+                        ? formatUSD(Number(loan.monthlyIncome))
+                        : "—"}
+                    </td>
                     <td className="px-4 py-3 whitespace-nowrap text-gray-700">
                       {formatDate(loan.createdAt)}
                     </td>

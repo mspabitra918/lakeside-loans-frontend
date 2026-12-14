@@ -31,6 +31,7 @@ export interface LoanApplication {
   amountRequested: string;
   purpose: string;
   termMonths: number;
+  monthlyIncome: string | null;
   firstName: string;
   lastName: string;
   email: string;

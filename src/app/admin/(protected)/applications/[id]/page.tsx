@@ -14,6 +14,7 @@ interface LoanApplication {
   amountRequested: string;
   purpose: string;
   termMonths: number;
+  monthlyIncome: string | null;
   firstName: string;
   lastName: string;
   email: string;
@@ -199,6 +200,15 @@ export default function ApplicationDetailsPage() {
           <Info label="Purpose" value={application.purpose} />
 
           <Info label="Loan Term" value={`${application.termMonths} Months`} />
+
+          <Info
+            label="Monthly Net Income"
+            value={
+              application.monthlyIncome
+                ? formatUSD(Number(application.monthlyIncome))
+                : "—"
+            }
+          />
 
           <Info label="Status" value={application.status} />
         </div>

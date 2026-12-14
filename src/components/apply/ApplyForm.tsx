@@ -53,9 +53,13 @@ export default function ApplyForm() {
     setValues((prev) => ({
       ...prev,
       [name]:
-        name === "phone" && typeof value === "string"
-          ? formatUSPhone(value)
-          : value,
+        typeof value !== "string"
+          ? value
+          : name === "phone"
+            ? formatUSPhone(value)
+            : name === "monthlyIncome"
+              ? value.replace(/[^\d.]/g, "")
+              : value,
     }));
 
     // Clear this field's error as soon as the user edits it.
@@ -113,6 +117,7 @@ export default function ApplyForm() {
         ...values,
         amountRequested: Number(values.amountRequested),
         termMonths: Number(values.termMonths),
+        monthlyIncome: Number(values.monthlyIncome),
       };
 
       const application = await api.apply(payload);

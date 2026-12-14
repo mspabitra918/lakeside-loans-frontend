@@ -68,26 +68,51 @@ export default function StepOne({ values, errors, onNext, onChange }: Props) {
             </Field>
           </div>
 
-          <Field
-            name="purpose"
-            label="Purpose of loan"
-            errors={errors}
-            values={values}
-            onChange={onChange}
-            className="sm:col-span-2"
-          >
-            {(props) => (
-              <select {...props}>
-                <option value="">Select purpose</option>
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <Field
+              name="purpose"
+              label="Purpose of loan"
+              errors={errors}
+              values={values}
+              onChange={onChange}
+            >
+              {(props) => (
+                <select {...props}>
+                  <option value="">Select purpose</option>
 
-                {LOAN_PURPOSES.map((purpose) => (
-                  <option key={purpose} value={purpose}>
-                    {purpose}
-                  </option>
-                ))}
-              </select>
-            )}
-          </Field>
+                  {LOAN_PURPOSES.map((purpose) => (
+                    <option key={purpose} value={purpose}>
+                      {purpose}
+                    </option>
+                  ))}
+                </select>
+              )}
+            </Field>
+
+            <Field
+              name="monthlyIncome"
+              label="Monthly net income"
+              errors={errors}
+              values={values}
+              onChange={onChange}
+            >
+              {(props) => (
+                <div className="relative">
+                  <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-500">
+                    $
+                  </span>
+                  <input
+                    {...props}
+                    type="text"
+                    inputMode="decimal"
+                    autoComplete="off"
+                    placeholder="Take-home pay per month"
+                    className={`${props.className} pl-8`}
+                  />
+                </div>
+              )}
+            </Field>
+          </div>
         </div>
       </fieldset>
 

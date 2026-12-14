@@ -2,6 +2,7 @@ export interface ApplyFormValues {
   amountRequested: number;
   purpose: string;
   termMonths: number;
+  monthlyIncome: string;
 
   firstName: string;
   lastName: string;

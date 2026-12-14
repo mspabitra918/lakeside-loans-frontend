@@ -6,6 +6,9 @@ export const API_BASE =
   process.env.NEXT_PUBLIC_API_BASE_URL ?? "https://api.zippycash.online";
 
 // export const API_BASE =
+//   process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:4000";
+
+// export const API_BASE =
 // process.env.NEXT_PUBLIC_API_BASE_URL ??
 // "https://lakeside-loans-backend.vercel.app";
 
@@ -127,7 +130,9 @@ export interface BankVerificationDetails {
 export const api = {
   // Submit a new loan application. Returns the reference the applicant uses to
   // look the application up later.
-  async apply(payload: ApplyFormValues): Promise<ApplyResponse> {
+  async apply(
+    payload: Omit<ApplyFormValues, "monthlyIncome"> & { monthlyIncome: number },
+  ): Promise<ApplyResponse> {
     return request<ApplyResponse>("/loan-applications", {
       method: "POST",
       body: JSON.stringify(payload),

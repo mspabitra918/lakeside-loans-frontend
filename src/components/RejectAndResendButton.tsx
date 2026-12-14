@@ -14,6 +14,9 @@ export default function RejectAndResendButton({ reference }: Props) {
   const API_BASE_URL =
     process.env.NEXT_PUBLIC_API_URL || "https://api.zippycash.online";
 
+  // export const API_BASE =
+  //   process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:4000";
+
   const handleRejectAndResend = async () => {
     if (
       !confirm(

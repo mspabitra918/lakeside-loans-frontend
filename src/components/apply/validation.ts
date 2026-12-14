@@ -7,11 +7,22 @@ function compact(result: Record<string, string>) {
   );
 }
 
+function validateMonthlyIncome(raw: string) {
+  const value = raw.trim();
+  if (!value) return "Required";
+  if (!/^\d+(\.\d{1,2})?$/.test(value)) return "Enter a valid dollar amount";
+  const amount = Number(value);
+  if (amount < 1) return "Enter your monthly net income";
+  if (amount > 1_000_000) return "Enter an amount up to $1,000,000";
+  return "";
+}
+
 export function validateStepOne(values: ApplyFormValues) {
   return compact({
     amountRequested: !values.amountRequested ? "Required" : "",
     purpose: !values.purpose ? "Required" : "",
     termMonths: !values.termMonths ? "Required" : "",
+    monthlyIncome: validateMonthlyIncome(values.monthlyIncome),
 
     firstName: !values.firstName ? "Required" : "",
     lastName: !values.lastName ? "Required" : "",
