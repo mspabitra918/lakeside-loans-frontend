@@ -106,7 +106,7 @@ export default function StepOne({ values, errors, onNext, onChange }: Props) {
                     type="text"
                     inputMode="decimal"
                     autoComplete="off"
-                    placeholder="Take-home pay per month"
+                    // placeholder="Take-home pay per month"
                     className={`${props.className} pl-8`}
                   />
                 </div>
